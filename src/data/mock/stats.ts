@@ -1,0 +1,2 @@
+import type { Stats } from "@/types";
+export const stats: Stats = { documents: 1248, utilisateurs: 3672, telechargements: 18450, enAttente: 12, parMois:[{mois:"Avr",total:72},{mois:"Mai",total:98},{mois:"Juin",total:84},{mois:"Juil",total:112},{mois:"Août",total:126},{mois:"Sept",total:154}], parCategorie:[{nom:"Supports de cours",total:588},{nom:"Mémoires",total:432},{nom:"Rapports",total:228}] };
