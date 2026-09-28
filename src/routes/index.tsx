@@ -1,24 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { SlidersHorizontal } from "lucide-react";
+import { useState } from "react";
+import { DocumentCard } from "@/components/document-card";
+import { EmptyState, ErrorState, LoadingGrid } from "@/components/status";
+import { useCategories, useDocuments } from "@/hooks/use-library";
+export const Route=createFileRoute("/")({head:()=>({meta:[{title:"Catalogue — BIBLIO-IUT"},{name:"description",content:"Catalogue de la bibliothèque numérique de l’IUT de Douala."},{property:"og:title",content:"Catalogue — BIBLIO-IUT"},{property:"og:description",content:"Consultez les ressources pédagogiques de l’IUT de Douala."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary_large_image"}]}),component:Catalogue});
+function Catalogue(){const[search,setSearch]=useState("");const[category,setCategory]=useState("");const[year,setYear]=useState("");const[access,setAccess]=useState("");const docs=useDocuments({search,category,year,access,status:"publie"});const cats=useCategories();return <div className="page-shell"><div className="mobile-search"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Rechercher un document…"/></div><div className="catalogue-layout"><aside className="filters"><h1><SlidersHorizontal size={20}/>Filtres</h1><Filter title="Filière" options={["Génie Informatique","Génie Industriel","Logistique et Transport"]}/><Filter title="Catégorie" options={cats.data?.map(c=>c.nom)||[]} value={category} onChange={v=>setCategory(cats.data?.find(c=>c.nom===v)?.id||"")}/><Filter title="Année" options={["2026","2025","2024"]} value={year} onChange={setYear}/><Filter title="Accès" options={["Public","Libre","Réservé"]} value={access} onChange={v=>setAccess(({Public:"public",Libre:"libre",Réservé:"reserve"} as Record<string,string>)[v]||"")}/></aside><section className="min-w-0"><div className="section-heading"><div><h1>Catalogue</h1><p>{docs.data?.count||0} documents disponibles</p></div><select aria-label="Trier les documents"><option>Plus récents</option><option>Plus consultés</option></select></div>{docs.isLoading?<LoadingGrid/>:docs.isError?<ErrorState message="Impossible de charger le catalogue."/>:docs.data?.results.length?<div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{docs.data.results.map(d=><DocumentCard key={d.id} document={d}/>)}</div>:<EmptyState message="Aucun document ne correspond à ces critères."/>}</section></div></div>}
+function Filter({title,options,value,onChange}:{title:string;options:string[];value?:string;onChange?:(v:string)=>void}){return <fieldset><legend>{title}</legend>{options.map(option=><label key={option}><input type="checkbox" checked={value===option||undefined} onChange={e=>onChange?.(e.target.checked?option:"")}/>{option}</label>)}</fieldset>}
