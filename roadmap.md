@@ -1,6 +1,6 @@
 # Roadmap
-- [ ] Modèles, données de démonstration et couche API avec fallback
-- [ ] Authentification simulée et contrôle d’accès visuel par rôle
-- [ ] Catalogue, fiche document, dépôt, modération et administration
-- [ ] Design fidèle, responsive, états de chargement/vides/erreurs
-- [ ] Vérification du rendu et des parcours
+- [x] Modèles, données de démonstration et couche API avec fallback
+- [x] Authentification simulée et contrôle d’accès visuel par rôle
+- [x] Catalogue, fiche document, dépôt, modération et administration
+- [x] Design fidèle, responsive, états de chargement/vides/erreurs
+- [x] Vérification du rendu et des parcours
