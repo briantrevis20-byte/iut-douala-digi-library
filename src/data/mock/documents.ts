@@ -1,6 +1,8 @@
 import type { Document } from "@/types";
 import { categories } from "./categories";
-const [cours, memoire, rapport] = categories;
+const cours = categories[0] ?? { id: "cours", nom: "Support de cours", couleur: "cyan" as const };
+const memoire = categories[1] ?? { id: "memoire", nom: "Mémoire MFE", couleur: "or" as const };
+const rapport = categories[2] ?? { id: "rapport", nom: "Rapport de stage", couleur: "gris" as const };
 export const documents: Document[] = [
  { id:"doc-1", titre:"Conception d’une plateforme IoT pour le suivi énergétique", auteur:"TCHAMBA Jean", categorie:memoire, filiere:"Génie Informatique", annee:2026, motsCles:["IoT","ESP32","Énergie","Temps réel"], accessLevel:"libre", status:"publie", fileUrl:"/demo-memoire.pdf", taille:"3,2 Mo", codeCours:"GI-122", description:"Mémoire consacré à la conception d’une plateforme connectée de suivi énergétique." },
  { id:"doc-2", titre:"Architecture des systèmes distribués", auteur:"Dr Serge Dubois", categorie:cours, filiere:"Génie Informatique", annee:2026, motsCles:["Architecture","Systèmes","Réseaux"], accessLevel:"libre", status:"publie", fileUrl:"/cours.pdf", taille:"8,2 Mo", codeCours:"GI-121", description:"Support pédagogique sur les architectures distribuées modernes.", submittedBy:"u2" },
