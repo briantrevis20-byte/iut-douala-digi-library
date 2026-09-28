@@ -15,7 +15,7 @@ export function NotificationBell({ userId }: { userId: string }) {
     <div className="relative">
       <button aria-label={`Notifications (${unread} non lues)`} onClick={toggle} className="relative flex h-9 w-9 items-center justify-center rounded-[5px] hover:bg-primary-foreground/10">
         <Bell size={18} />
-        {unread > 0 && <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-bold text-destructive-foreground">{unread}</span>}
+        {unread > 0 && <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-bold text-primary-foreground">{unread}</span>}
       </button>
       {open && (
         <div className="absolute right-0 top-11 z-50 w-80 max-w-[calc(100vw-2rem)] rounded-[5px] border border-border bg-background text-foreground shadow-lg">
