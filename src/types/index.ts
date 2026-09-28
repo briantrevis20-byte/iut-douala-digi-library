@@ -8,3 +8,4 @@ export interface Stats { documents: number; utilisateurs: number; telechargement
 export interface Paginated<T> { results: T[]; count: number; page: number; pageSize: number }
 export interface DocumentFilters { search?: string; category?: string; year?: string; type?: string; access?: string; status?: DocumentStatus; authorId?: string; page?: number; pageSize?: number }
 export interface AuthResponse { access: string; refresh: string; user: User }
+export interface AppNotification { id: string; userId: string; documentId: string; titre: string; status: "publie" | "rejete"; reason?: string; createdAt: string; read: boolean }
