@@ -1,0 +1,3 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { EmptyState } from "@/components/status";
+export const Route=createFileRoute("/favoris")({head:()=>({meta:[{title:"Favoris — BIBLIO-IUT"},{name:"description",content:"Vos documents favoris sur BIBLIO-IUT."},{property:"og:title",content:"Favoris — BIBLIO-IUT"},{property:"og:description",content:"Retrouvez vos ressources favorites."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"}]}),component:()=> <div className="page-shell"><div className="section-heading"><div><h1>Favoris</h1><p>Vos ressources enregistrées.</p></div></div><EmptyState message="Connectez-vous pour enregistrer vos documents favoris."/></div>});
