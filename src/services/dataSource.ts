@@ -3,8 +3,9 @@ import { documents as seedDocuments } from "@/data/mock/documents";
 import { categories } from "@/data/mock/categories";
 import { stats } from "@/data/mock/stats";
 import { users } from "@/data/mock/users";
-import type { AuthResponse, Document, DocumentFilters, Paginated, Stats, User } from "@/types";
-let demoDocuments=[...seedDocuments]; let demoListener=()=>{};
+import { notifications as seedNotifications } from "@/data/mock/notifications";
+import type { AppNotification, AuthResponse, Document, DocumentFilters, Paginated, Stats, User } from "@/types";
+let demoDocuments=[...seedDocuments]; let demoNotifications=[...seedNotifications]; let demoListener=()=>{};
 export const onDemoMode=(fn:()=>void)=>{demoListener=fn};
 const fallbackAllowed=(e:unknown)=>!(e instanceof ApiError) || e.status>=500;
 async function withFallback<T>(live:()=>Promise<T>, fallback:()=>T){try{return await live()}catch(e){if(!fallbackAllowed(e))throw e; demoListener(); return fallback()}}
@@ -17,6 +18,8 @@ export const dataSource={
  login: async(email:string,password:string):Promise<AuthResponse>=>withFallback(()=>apiFetch("/auth/login",{method:"POST",body:JSON.stringify({email,password})}),()=>{const user=users.find(u=>u.email===email) ?? {id:"u1",nom:"Ariane Martin",email:"etudiant@iut-douala.cm",role:"etudiant"}; return {access:"demo-token",refresh:"demo-refresh",user}}),
  register: async(nom:string,email:string,password:string):Promise<AuthResponse>=>withFallback(()=>apiFetch("/auth/register",{method:"POST",body:JSON.stringify({nom,email,password})}),()=>({access:"demo-token",refresh:"demo-refresh",user:{id:`demo-${Date.now()}`,nom,email,role:"etudiant"}})),
  submit: async(document:Document)=>withFallback(()=>apiFetch<Document>("/documents",{method:"POST",body:JSON.stringify(document)}),()=>{demoDocuments=[document,...demoDocuments];return document}),
- validate: async(id:string,status:"publie"|"rejete",reason?:string)=>withFallback(()=>apiFetch<Document>(`/documents/${id}/validate`,{method:"PATCH",body:JSON.stringify({status,reason})}),()=>{const current=demoDocuments.find(d=>d.id===id);if(!current)throw new Error("Document introuvable");const updated: Document=reason?{...current,status,reason}:{...current,status};demoDocuments=demoDocuments.map(d=>d.id===id?updated:d);return updated}),
+ validate: async(id:string,status:"publie"|"rejete",reason?:string)=>withFallback(()=>apiFetch<Document>(`/documents/${id}/validate`,{method:"PATCH",body:JSON.stringify({status,reason})}),()=>{const current=demoDocuments.find(d=>d.id===id);if(!current)throw new Error("Document introuvable");const updated: Document=reason?{...current,status,reason}:{...current,status};demoDocuments=demoDocuments.map(d=>d.id===id?updated:d);if(current.submittedBy){const n:AppNotification={id:`n-${Date.now()}`,userId:current.submittedBy,documentId:id,titre:current.titre,status,createdAt:new Date().toISOString(),read:false,...(reason&&status==="rejete"?{reason}:{})};demoNotifications=[n,...demoNotifications]}return updated}),
+ notifications: async(userId:string):Promise<AppNotification[]>=>withFallback(()=>apiFetch("/notifications"),()=>demoNotifications.filter(n=>n.userId===userId)),
+ markNotificationsRead: async(userId:string)=>withFallback(()=>apiFetch<{ok:boolean}>("/notifications/read",{method:"POST"}),()=>{demoNotifications=demoNotifications.map(n=>n.userId===userId?{...n,read:true}:n);return{ok:true}}),
  users: async():Promise<User[]>=>withFallback(()=>apiFetch("/users"),()=>users),
 };
